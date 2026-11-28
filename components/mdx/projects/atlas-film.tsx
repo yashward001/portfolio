@@ -310,10 +310,11 @@ export const AtlasBeat = ({ scene, children }: { scene: string; children: ReactN
           i === active ? 'opacity-100' : 'opacity-25'
         )}
       >
-        <p className="not-prose mb-2 flex items-center gap-2 text-[12px] font-medium text-accent">
-          <span className="font-mono">{String(i + 1).padStart(2, '0')}</span>
-          <span className="h-px w-6 bg-accent/50" />
-          {c.label}
+        <p className="not-prose mb-3 flex items-baseline gap-3">
+          <span className="text-[34px] font-bold leading-none tracking-[-0.04em] text-accent">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-subtle">{c.label}</span>
         </p>
         {children}
       </div>
