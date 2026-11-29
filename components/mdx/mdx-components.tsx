@@ -12,6 +12,7 @@ import { NanoRepo, NanoTape } from '@/components/mdx/projects/nano-show';
 import { SlFlip, SlReceipt, SlRings, SlTeamLinks, SlWeek } from '@/components/mdx/projects/softlaunch-show';
 import { LeakSafeWindows, ThresholdExplorer } from '@/components/mdx/projects/credit';
 import { CropPlanner } from '@/components/mdx/projects/farmora';
+import { FmFinale, FmNumbers, FmOdds, FmTerraces, FmVine } from '@/components/mdx/projects/farmora-show';
 import { PetRadar } from '@/components/mdx/projects/fetchmehome';
 import { PrivacyBoundary } from '@/components/mdx/projects/internship';
 import { InboxTriage } from '@/components/mdx/projects/loopai';
@@ -92,6 +93,11 @@ export const mdxComponents: MDXComponents = {
   WalkForward,
   LstmUnroll,
   CropPlanner,
+  FmNumbers,
+  FmVine,
+  FmOdds,
+  FmTerraces,
+  FmFinale,
   TwoPhoneSync,
   h2: (props) => <h2 className="scroll-mt-24" {...props} />,
   a: ({ href, ...props }) => {

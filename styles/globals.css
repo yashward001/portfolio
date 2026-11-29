@@ -100,11 +100,11 @@
   @apply mt-8 text-lg font-semibold text-fg;
 }
 
-.prose a {
+.prose a:not(.not-prose *) {
   @apply font-medium text-fg underline decoration-accent/50 underline-offset-4 hover:decoration-accent;
 }
 
-.prose strong {
+.prose strong:not(.not-prose *) {
   @apply font-semibold text-fg;
 }
 
@@ -229,4 +229,27 @@
   to {
     transform: none;
   }
+}
+
+/* Farmora hero: crops grow out of the field, then sway */
+@keyframes fm-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fm-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+.fm-sprout {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
 }

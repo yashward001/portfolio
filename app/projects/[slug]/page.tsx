@@ -8,6 +8,7 @@ import remarkGfm from 'remark-gfm';
 
 import { mdxComponents } from '@/components/mdx/mdx-components';
 import { AtlasHero } from '@/components/mdx/projects/atlas-hero';
+import { FmHero } from '@/components/mdx/projects/farmora-show';
 import { NanoHero } from '@/components/mdx/projects/nano-show';
 import { SlHero } from '@/components/mdx/projects/softlaunch-show';
 import { getProjectBySlug, getProjects } from '@/lib/content';
@@ -70,6 +71,13 @@ export default function ProjectDetailPage({
       ) : project.slug === 'soft-launch' ? (
         <SlHero
           meta={`${project.role} · ${formatDate(project.date)}`}
+          pitch={pitch}
+          deck={deck}
+        />
+      ) : project.slug === 'farmora' ? (
+        <FmHero
+          meta={`${project.role} · ${formatDate(project.date)}`}
+          live={live}
           pitch={pitch}
           deck={deck}
         />
