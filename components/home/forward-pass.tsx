@@ -17,6 +17,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 
 import { rng, useMotionOk } from '@/components/mdx/kit';
+import { Glass } from '@/components/ui/glass';
 import { profile } from '@/content/profile';
 import { cn } from '@/lib/utils';
 
@@ -240,11 +241,11 @@ const Space = ({
       const head = Math.min(3, Math.floor(seg(p, 0.32, 0.56) * 4));
 
       const cx = mobile ? W * 0.5 : W * 0.6;
-      const cy = mobile ? H * 0.64 : H * 0.53;
+      const cy = mobile ? H * 0.67 : H * 0.55;
       const zoom = 1 + seg(p, 0.3, 0.42) * 0.08 - seg(p, 0.57, 0.7) * 0.1;
       const S = (mobile ? Math.min(W * 0.52, H * 0.3) : Math.min(W * 0.31, H * 0.47)) * zoom;
       const qx = mobile ? W * 0.5 : W * 0.15;
-      const qy = mobile ? H * 0.32 : H * 0.5;
+      const qy = mobile ? H * 0.39 : H * 0.52;
       const th = time * 0.00006 + p * 2.6;
       const tilt = 0.32;
       const ct = Math.cos(th);
@@ -414,7 +415,7 @@ const Tokens = ({ phase, typed }: { phase: Phase['tok']; typed: number }) => {
         'pointer-events-none absolute flex',
         phase === 'prompt' || phase === 'tokens'
           ? 'inset-x-4 inset-y-0 flex-wrap content-center items-end justify-center'
-          : 'inset-x-4 top-[22%] flex-wrap items-start justify-center md:bottom-0 md:left-[6%] md:right-auto md:top-[26%] md:flex-col md:flex-nowrap md:items-start md:justify-center',
+          : 'inset-x-4 top-[29%] flex-wrap items-start justify-center md:bottom-0 md:left-[6%] md:right-auto md:top-[26%] md:flex-col md:flex-nowrap md:items-start md:justify-center',
         phase === 'tokens' ? 'gap-2 sm:gap-3' : phase === 'column' ? 'gap-1.5 md:gap-2' : 'gap-0',
         phase === 'hidden' && 'opacity-0 transition-opacity duration-500'
       )}
@@ -474,13 +475,13 @@ const Tokens = ({ phase, typed }: { phase: Phase['tok']; typed: number }) => {
 };
 
 const Caption = ({ stage, head }: { stage: number; head: number }) => (
-  <div className="pointer-events-none absolute left-5 right-5 top-16 sm:left-8 sm:top-20 md:right-auto md:max-w-[380px]">
+  <div className="pointer-events-none absolute left-5 right-5 top-[112px] sm:left-8 sm:top-[124px] md:left-10 md:right-auto md:max-w-[380px]">
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={stage}
-        initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
-        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-        exit={{ opacity: 0, y: -10, filter: 'blur(6px)' }}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -10 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       >
         <p className="font-mono text-[11px] text-white/45 sm:text-[12px]">
@@ -492,10 +493,10 @@ const Caption = ({ stage, head }: { stage: number; head: number }) => (
         </p>
         <p className="mt-2.5 hidden text-[14px] leading-relaxed text-white/60 sm:block sm:text-[15px]">{STAGES[stage].d}</p>
         {stage === 2 && (
-          <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[12px] font-medium text-white">
+          <Glass as="span" refract={14} sheen={false} className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 text-[12px] font-medium text-white">
             <span className="h-2 w-2 rounded-full" style={{ background: GROUPS[head].color }} />
             head {head + 1} of 4 · {GROUPS[head].name}
-          </p>
+          </Glass>
         )}
       </motion.div>
     </AnimatePresence>
@@ -508,8 +509,9 @@ const Matrix = ({ head, show }: { head: number; show: boolean }) => (
     initial={false}
     animate={{ opacity: show ? 1 : 0, y: show ? 0 : 16 }}
     transition={{ duration: 0.4 }}
-    className="pointer-events-none absolute bottom-20 right-8 hidden rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur md:block"
+    className="pointer-events-none absolute bottom-28 right-10 hidden md:block"
   >
+    <Glass radius={24} refract={30} sheen={false} className="p-4">
     <p className="font-mono text-[10px] text-white/45">attention · head {head + 1}</p>
     <div className="mt-3 grid grid-cols-[44px_repeat(4,22px)] gap-1 font-mono text-[10px] text-white/60">
       <span />
@@ -533,6 +535,7 @@ const Matrix = ({ head, show }: { head: number; show: boolean }) => (
         </div>
       ))}
     </div>
+    </Glass>
   </motion.div>
 );
 
@@ -547,7 +550,7 @@ const Decode = ({ dec, show }: { dec: number; show: boolean }) => {
     <motion.div
       aria-hidden
       initial={false}
-      animate={{ opacity: show ? 1 : 0, y: show ? 0 : -30, filter: show ? 'blur(0px)' : 'blur(8px)' }}
+      animate={{ opacity: show ? 1 : 0, y: show ? 0 : -30 }}
       transition={{ duration: 0.5 }}
       className="pointer-events-none absolute inset-x-5 top-[30%] sm:inset-x-8 md:left-[8%] md:right-[8%] md:top-[28%]"
     >
@@ -560,7 +563,7 @@ const Decode = ({ dec, show }: { dec: number; show: boolean }) => {
                 <span key={ti} className={cn('relative whitespace-pre-wrap', isLast ? 'text-[#FF7A2F]' : 'text-white')}>
                   <span style={isLast ? { animation: 'fp-glitch 0.45s steps(2) 1' } : undefined}>{t.t}</span>
                   {isLast && t.alts && (
-                    <span className="absolute left-2 top-full z-10 mt-3 w-[200px] rounded-xl border border-white/10 bg-[#141414] p-3 text-[12px] font-normal tracking-normal text-white/80 shadow-2xl">
+                    <Glass as="span" radius={18} refract={24} sheen={false} className="absolute left-2 top-full z-10 mt-3 block w-[210px] p-3 text-[12px] font-normal leading-normal tracking-normal text-white/80">
                       {t.alts.map(([a, pr], k) => (
                         <span key={a} className="grid grid-cols-[72px_1fr_34px] items-center gap-2 py-0.5">
                           <span className={k === 0 ? 'font-semibold text-white' : ''}>{a}</span>
@@ -570,7 +573,7 @@ const Decode = ({ dec, show }: { dec: number; show: boolean }) => {
                           <span className="text-right font-mono text-white/50">{pr.toFixed(2)}</span>
                         </span>
                       ))}
-                    </span>
+                    </Glass>
                   )}
                 </span>
               );
@@ -604,7 +607,7 @@ const Act = ({ show, grow, onReplay }: { show: boolean; grow: MotionValue<number
       animate={{ opacity: show ? 1 : 0, y: show ? 0 : 30 }}
       transition={{ duration: 0.5 }}
       className={cn(
-        'absolute inset-x-5 bottom-24 top-14 flex flex-col justify-center sm:inset-x-8 sm:top-16 md:left-[7%] md:right-[7%]',
+        'absolute inset-x-5 bottom-24 top-[96px] flex flex-col justify-center sm:inset-x-8 sm:top-[104px] md:left-[7%] md:right-[7%]',
         !show && 'pointer-events-none'
       )}
     >
@@ -642,22 +645,16 @@ const Act = ({ show, grow, onReplay }: { show: boolean; grow: MotionValue<number
         ))}
       </ul>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-white/55 sm:mt-5">
-        <button
-          type="button"
-          tabIndex={tab}
-          onClick={onReplay}
-          className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 text-white transition hover:bg-white/10"
-        >
-          <RotateCcw className="h-3.5 w-3.5" /> Run it again
-        </button>
-        <a
-          href={profile.resumeUrl}
-          download
-          tabIndex={tab}
-          className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 text-white transition hover:bg-white/10"
-        >
-          <Download className="h-3.5 w-3.5" /> Résumé PDF
-        </a>
+        <Glass as="span" refract={16} className="inline-flex">
+          <button type="button" tabIndex={tab} onClick={onReplay} className="focus-ring inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-white">
+            <RotateCcw className="h-3.5 w-3.5" /> Run it again
+          </button>
+        </Glass>
+        <Glass as="span" refract={16} className="inline-flex">
+          <a href={profile.resumeUrl} download tabIndex={tab} className="focus-ring inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-white">
+            <Download className="h-3.5 w-3.5" /> Résumé PDF
+          </a>
+        </Glass>
         <a href={`mailto:${profile.email}`} tabIndex={tab} className="focus-ring hidden rounded underline decoration-white/30 underline-offset-4 hover:text-white sm:inline">
           {profile.email}
         </a>
@@ -788,7 +785,7 @@ export const ForwardPass = () => {
 
       <div
         ref={stageRef}
-        className="relative h-[calc(100svh-116px)] min-h-[600px] overflow-hidden bg-[#0A0A0B] text-white sm:h-[calc(100svh-128px)]"
+        className="relative -mt-[116px] h-[100svh] min-h-[640px] overflow-hidden bg-[#0A0A0B] text-white sm:-mt-[128px]"
         onPointerMove={(e) => {
           const { x, y } = local(e);
           pointer.current = { x, y, in: true };
@@ -811,13 +808,8 @@ export const ForwardPass = () => {
         <Space progress={progress} pointer={pointer} flashes={flashes} projected={projected} hover={hover} ok={ok} />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_50%,transparent_55%,rgba(0,0,0,0.55))]" />
 
-        {/* viewport corners */}
-        {['left-3 top-3 border-l border-t', 'right-3 top-3 border-r border-t', 'left-3 bottom-3 border-l border-b', 'right-3 bottom-3 border-r border-b'].map((c) => (
-          <span key={c} aria-hidden className={cn('pointer-events-none absolute h-4 w-4 border-white/30', c)} />
-        ))}
-
         {/* HUD: top */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-5 top-5 flex items-center justify-between font-mono text-[10px] text-white/50 sm:inset-x-8 sm:top-6 sm:text-[11px]">
+        <div aria-hidden className="pointer-events-none absolute inset-x-5 top-[84px] flex items-center justify-between font-mono text-[10px] text-white/50 sm:inset-x-8 sm:top-[92px] sm:text-[11px] md:inset-x-10">
           <span className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping-soft absolute inset-0 rounded-full bg-[#FF7A2F]" />
@@ -837,54 +829,60 @@ export const ForwardPass = () => {
         <Decode dec={phase.dec} show={phase.stage === 3} />
         <Act show={done} grow={actGrow} onReplay={() => jump(0)} />
 
-        {/* Controls: play or pause, jump to any stage, skip to the answer */}
-        <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 sm:inset-x-7 sm:bottom-5 sm:gap-4">
-          {ok && (
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={running ? 'Pause' : done ? 'Run it again' : 'Play'}
-              className="focus-ring grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
-            >
-              {running ? <Pause className="h-4 w-4" /> : done ? <RotateCcw className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}
-            </button>
-          )}
-          <div className="min-w-0 flex-1">
-            <div aria-hidden className="relative h-[3px] overflow-hidden rounded-full bg-white/10">
-              <motion.div className="absolute inset-0 origin-left bg-[#FF7A2F]" style={{ scaleX: progress }} />
-            </div>
-            <div className="mt-1 grid grid-cols-5" role="group" aria-label="Jump to a stage">
-              {STAGES.map((s, i) => (
+        {/* Controls: a glass capsule. Play or pause, a lens that slides to the current stage, skip. */}
+        <div className="absolute inset-x-3 bottom-3 flex justify-center sm:bottom-5">
+          <Glass refract={34} className="flex w-full max-w-[720px] items-center gap-1 p-1.5 sm:gap-2">
+            {ok && (
+              <button
+                type="button"
+                onClick={toggle}
+                aria-label={running ? 'Pause' : done ? 'Run it again' : 'Play'}
+                className="focus-ring grid h-10 w-10 shrink-0 place-items-center rounded-full text-white transition hover:bg-white/10"
+              >
+                {running ? <Pause className="h-4 w-4" /> : done ? <RotateCcw className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}
+              </button>
+            )}
+            <div className="relative grid min-w-0 flex-1 grid-cols-5" role="group" aria-label="Jump to a stage">
+              {STAGES.map((st, i) => (
                 <button
-                  key={s.n}
+                  key={st.n}
                   type="button"
                   onClick={() => jump(i)}
                   aria-current={i === phase.stage ? 'step' : undefined}
                   className={cn(
-                    'focus-ring rounded py-1 text-left font-mono text-[11px] transition-colors hover:text-white',
-                    i === phase.stage ? 'text-white' : i < phase.stage ? 'text-white/45' : 'text-white/30'
+                    'focus-ring relative h-10 rounded-full px-1 text-center text-[12px] font-medium transition-colors sm:text-[13px]',
+                    i === phase.stage ? 'text-white' : 'text-white/45 hover:text-white/80'
                   )}
                 >
-                  <span className="sm:hidden">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="hidden sm:inline">
-                    {String(i + 1).padStart(2, '0')} {s.n}
-                  </span>
+                  {i === phase.stage && (
+                    <motion.span
+                      layoutId="stage-lens"
+                      aria-hidden
+                      transition={{ type: 'spring', stiffness: 380, damping: 32, mass: 0.7 }}
+                      className="absolute inset-0 rounded-full bg-white/[0.13] shadow-[inset_0_1px_0_rgba(255,255,255,0.32),inset_0_-1px_0_rgba(255,255,255,0.05)]"
+                    />
+                  )}
+                  <span className="relative sm:hidden">{i + 1}</span>
+                  <span className="relative hidden sm:inline">{st.n}</span>
                 </button>
               ))}
+              <span aria-hidden className="pointer-events-none absolute inset-x-4 -bottom-0.5 h-[2px] overflow-hidden rounded-full bg-white/10">
+                <motion.span className="absolute inset-0 origin-left rounded-full bg-[#FF7A2F]" style={{ scaleX: progress }} />
+              </span>
             </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => jump(4)}
-            tabIndex={done ? -1 : 0}
-            aria-hidden={done}
-            className={cn(
-              'focus-ring inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[13px] font-medium text-black transition hover:bg-white/85',
-              done && 'invisible'
-            )}
-          >
-            Skip <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+            <button
+              type="button"
+              onClick={() => jump(4)}
+              tabIndex={done ? -1 : 0}
+              aria-hidden={done}
+              className={cn(
+                'focus-ring inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-semibold text-black transition hover:bg-white/85',
+                done && 'pointer-events-none opacity-0'
+              )}
+            >
+              Skip <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </Glass>
         </div>
       </div>
     </section>
