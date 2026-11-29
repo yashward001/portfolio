@@ -320,3 +320,8 @@
     filter: none;
   }
 }
+
+/* Full bleed sections use 100vw, which includes a classic scrollbar. Clip, never scroll sideways. */
+body {
+  overflow-x: clip;
+}

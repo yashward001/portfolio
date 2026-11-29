@@ -26,7 +26,8 @@ import { cn } from '@/lib/utils';
    to rest on a plain answer with links.
    Everything here is illustrative: the token ids and weights are made up, the facts are not. */
 
-const BLEED = 'relative ml-[calc(50%_-_50vw_+_12px)] w-[calc(100vw_-_24px)]';
+/* Edge to edge, square, and down to the bottom of the first screen. */
+const FULL = 'relative ml-[calc(50%_-_50vw)] w-screen';
 const SPRING = { type: 'spring', stiffness: 260, damping: 30, mass: 0.8 } as const;
 
 const DURATION = 14;
@@ -775,7 +776,7 @@ export const ForwardPass = () => {
   const running = playing || (ok && !held && progress.get() === 0);
 
   return (
-    <section aria-labelledby="fp-title" className={BLEED}>
+    <section aria-labelledby="fp-title" className={FULL}>
       {/* Plain text for screen readers and search engines */}
       <div className="sr-only">
         <h1 id="fp-title">Yashwardhan Singh Tomar, AI engineer</h1>
@@ -787,7 +788,7 @@ export const ForwardPass = () => {
 
       <div
         ref={stageRef}
-        className="relative h-[calc(100svh-150px)] max-h-[880px] min-h-[600px] overflow-hidden rounded-[22px] bg-[#0A0A0B] text-white sm:h-[calc(100svh-170px)] sm:rounded-[32px]"
+        className="relative h-[calc(100svh-116px)] min-h-[600px] overflow-hidden bg-[#0A0A0B] text-white sm:h-[calc(100svh-128px)]"
         onPointerMove={(e) => {
           const { x, y } = local(e);
           pointer.current = { x, y, in: true };
