@@ -253,3 +253,30 @@
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }
+
+/* Projects index: cards dealt into the hero fan, fades, the title marquee */
+@keyframes pj-deal {
+  from {
+    transform: translateY(140px) rotate(-8deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes pj-fade {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes pj-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
