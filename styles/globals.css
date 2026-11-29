@@ -92,11 +92,11 @@
   @apply max-w-none text-[16px] leading-[1.75] text-fg/80;
 }
 
-.prose h2 {
+.prose h2:not(.not-prose *) {
   @apply mt-12 text-2xl font-semibold text-fg;
 }
 
-.prose h3 {
+.prose h3:not(.not-prose *) {
   @apply mt-8 text-lg font-semibold text-fg;
 }
 

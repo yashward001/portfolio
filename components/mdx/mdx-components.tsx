@@ -9,6 +9,7 @@ import {
 } from '@/components/mdx/projects/atlas';
 import { AtlasBeat, AtlasJourney, AtlasStats } from '@/components/mdx/projects/atlas-film';
 import { NanoRepo, NanoTape } from '@/components/mdx/projects/nano-show';
+import { SlFlip, SlReceipt, SlRings, SlTeamLinks, SlWeek } from '@/components/mdx/projects/softlaunch-show';
 import { LeakSafeWindows, ThresholdExplorer } from '@/components/mdx/projects/credit';
 import { CropPlanner } from '@/components/mdx/projects/farmora';
 import { PetRadar } from '@/components/mdx/projects/fetchmehome';
@@ -63,6 +64,11 @@ export const mdxComponents: MDXComponents = {
   // per-project figures
   AtlasJourney,
   NanoTape,
+  SlFlip,
+  SlWeek,
+  SlReceipt,
+  SlRings,
+  SlTeamLinks,
   NanoRepo,
   AtlasBeat,
   AtlasStats,
