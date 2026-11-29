@@ -24,13 +24,11 @@ import {
 import { createPortal } from 'react-dom';
 
 import { useMotionOk } from '@/components/mdx/kit';
+import { BLEED, EASE, INNER, Rise, useCount } from '@/components/ui/bold';
 import { ProjectArt, paletteFor } from '@/components/projects/art';
 import type { Project } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
-const BLEED = 'relative ml-[calc(50%_-_50vw_+_12px)] w-[calc(100vw_-_24px)]';
-const INNER = 'mx-auto max-w-[1240px] px-1 sm:px-6 lg:px-10';
-const EASE = 'cubic-bezier(0.22,1,0.36,1)';
 
 /* ── Copy ─────────────────────────────────────────────────────────────── */
 
@@ -89,39 +87,6 @@ const shortName = (p: Project) =>
 
 const plain = (s: string) => s.replace(/\s*-\s*/g, ' ');
 
-/* ── Small pieces ─────────────────────────────────────────────────────── */
-
-const useCount = (to: number, go: boolean, dur = 1.4) => {
-  const { ok } = useMotionOk();
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    if (!go) return;
-    if (!ok) {
-      setV(to);
-      return;
-    }
-    const t0 = performance.now();
-    let raf = 0;
-    const tick = (t: number) => {
-      const k = Math.min(1, (t - t0) / (dur * 1000));
-      setV(to * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [to, go, ok, dur]);
-  return Math.round(v);
-};
-
-/** A headline line that rises out of a mask (CSS, so it is instant under reduced motion). */
-const Rise = ({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) => (
-  <span className={cn('-mb-[0.1em] block overflow-hidden pb-[0.14em]', className)}>
-    <span className="block" style={{ animation: `nx-rise 1.1s ${EASE} both`, animationDelay: `${delay}s` }}>
-      {children}
-    </span>
-  </span>
-);
-
 /* ── Hero ─────────────────────────────────────────────────────────────── */
 
 const FAN = [
@@ -132,7 +97,7 @@ const FAN = [
   { x: 1, y: 34, r: 13 }
 ];
 
-const Fan = ({ projects }: { projects: Project[] }) => {
+export const Fan = ({ projects }: { projects: Project[] }) => {
   const { ok } = useMotionOk();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -727,7 +692,7 @@ const Archive = ({ projects }: { projects: Project[] }) => {
 
 /* ── Outro ────────────────────────────────────────────────────────────── */
 
-const Outro = () => (
+export const Outro = ({ children }: { children?: ReactNode }) => (
   <section className={cn(BLEED, 'mt-28 sm:mt-40')}>
     <div className={INNER}>
       <Link href="/contact" className="focus-ring group block rounded-[28px]">
@@ -739,6 +704,7 @@ const Outro = () => (
           </span>
         </p>
       </Link>
+      {children}
     </div>
   </section>
 );
