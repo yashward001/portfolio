@@ -16,7 +16,7 @@ export const city = (entry: TimelineEntry) =>
     .split(',')
     .map((part) => part.trim())
     .filter(
-      (part) => !/^(on-?site|remote|hybrid|part-?time|full-?time)$/i.test(part)
+      (part) => !/^(on[- ]?site|remote|hybrid|part[- ]?time|full[- ]?time)$/i.test(part)
     )[0] ?? entry.location;
 
 /** "Aug 2026" + "Oct 2026" → "2026"; "Aug 2023" + "Aug 2027" → "2023–2027" */

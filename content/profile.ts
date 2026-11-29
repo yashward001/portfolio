@@ -85,8 +85,8 @@ export const profile: Profile = {
       start: 'Aug 2026',
       end: 'Oct 2026',
       bullets: [
-        'Exploring ADAS applications of time-series foundation models, including Chronos-2, TimesFM, Moirai 2.0, TTM, and MOMENT.',
-        'Built ML classifiers for seven semiconductor bonding defects across 284 runs using grouped cross-validation.',
+        'Exploring ADAS applications of time series foundation models, including Chronos-2, TimesFM, Moirai 2.0, TTM, and MOMENT.',
+        'Built ML classifiers for seven semiconductor bonding defects across 284 runs using grouped cross validation.',
         'Analyzed generalization, class imbalance, and distribution shift through statistical testing and error analysis.'
       ],
       tags: ['Time series', 'Foundation models', 'ADAS', 'Classification']
@@ -106,35 +106,35 @@ export const profile: Profile = {
     {
       title: 'AI Software Development Intern',
       org: 'Gigin.ai',
-      location: 'On-site, Bengaluru, India',
+      location: 'On site, Bengaluru, India',
       start: 'Apr 2025',
       end: 'Jul 2025',
       bullets: [
-        'Debugged and hardened a document integrity ML pipeline: identified failure modes across extraction checks, embedding similarity, and layout/metadata heuristics; reproduced edge-case degradation and tuned ensemble thresholds via ablation to achieve production-grade reliability.',
-        'Owned iterative threshold calibration with labeled evaluation sets, documenting each calibration round with failure analysis and precision/recall trade-off rationale — creating a reproducible debugging record that enabled confident production rollout at scale.'
+        'Debugged and hardened a document integrity ML pipeline: identified failure modes across extraction checks, embedding similarity, and layout and metadata heuristics; reproduced edge case degradation and tuned ensemble thresholds via ablation to achieve production grade reliability.',
+        'Owned iterative threshold calibration with labeled evaluation sets, documenting each calibration round with failure analysis and precision/recall tradeoff rationale, creating a reproducible debugging record that enabled confident production rollout at scale.'
       ],
       tags: ['ML pipelines', 'Embeddings', 'Ensemble ML', 'Evaluation']
     },
     {
       title: 'AI Intern',
       org: 'Proplens AI',
-      location: 'Part-time, Singapore',
+      location: 'Part time, Singapore',
       start: 'Sep 2024',
       end: 'Nov 2024',
       bullets: [
-        'Shipped a production LLM chatbot and resolved model performance issues in deployment: added confidence gating and human hand-off to address hallucination failures in low-confidence query paths; entity extraction and knowledge-graph grounding improved response correctness for production traffic.'
+        'Shipped a production LLM chatbot and resolved model performance issues in deployment: added confidence gating and human hand off to address hallucination failures in low confidence query paths; entity extraction and knowledge graph grounding improved response correctness for production traffic.'
       ],
       tags: ['LLMs', 'Knowledge graphs', 'Entity extraction']
     },
     {
       title: 'Machine Learning Intern',
       org: 'STMicroelectronics',
-      location: 'On-site, Greater Noida, India',
+      location: 'On site, Greater Noida, India',
       start: 'May 2024',
       end: 'Jul 2024',
       bullets: [
-        'Diagnosed and eliminated run-to-run variability in ML model benchmarking: scripted a rigorous harness in Python (fixed seeds, pinned thread affinity, controlled warmup, repeated trials) producing stable p50/p95/p99 latency distributions — enabling confident performance comparisons across INT8/FP16 quantisation schemes.',
-        'Reduced model memory footprint via post-training quantisation (INT8/FP16) using PyTorch on transformer models for deployment; systematically mapped accuracy–latency–memory Pareto trade-offs, producing documented deployment recommendations for each quantisation configuration.'
+        'Diagnosed and eliminated run to run variability in ML model benchmarking: scripted a rigorous harness in Python (fixed seeds, pinned thread affinity, controlled warmup, repeated trials) producing stable p50/p95/p99 latency distributions, enabling confident performance comparisons across INT8/FP16 quantisation schemes.',
+        'Reduced model memory footprint via post training quantisation (INT8/FP16) using PyTorch on transformer models for deployment; systematically mapped accuracy, latency and memory Pareto tradeoffs, producing documented deployment recommendations for each quantisation configuration.'
       ],
       tags: ['PyTorch', 'Quantisation', 'Transformers', 'Benchmarking']
     },
