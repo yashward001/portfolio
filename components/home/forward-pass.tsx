@@ -2,13 +2,15 @@
 
 import {
   AnimatePresence,
+  animate,
   motion,
+  useMotionValue,
   useMotionValueEvent,
-  useScroll,
   useTransform,
+  type AnimationPlaybackControls,
   type MotionValue
 } from 'framer-motion';
-import { ArrowUpRight, RotateCcw } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download, Pause, Play, RotateCcw } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -19,11 +21,18 @@ import { profile } from '@/content/profile';
 import { cn } from '@/lib/utils';
 
 /* The home page is one forward pass of a toy language model.
-   Prompt: "Who is Yashwardhan?". Scrolling runs it: tokenize, embed, attend, decode, act.
+   Prompt: "Who is Yashwardhan?". It plays by itself in about fifteen seconds: tokenize, embed, attend,
+   decode, act. It never hijacks the scroll, it can be paused, skipped or scrubbed by stage, and it comes
+   to rest on a plain answer with links.
    Everything here is illustrative: the token ids and weights are made up, the facts are not. */
 
 const BLEED = 'relative ml-[calc(50%_-_50vw_+_12px)] w-[calc(100vw_-_24px)]';
 const SPRING = { type: 'spring', stiffness: 260, damping: 30, mass: 0.8 } as const;
+
+const DURATION = 14;
+/* Where each stage starts when you jump to it, and a still frame for each under reduced motion. */
+const START = [0, 0.13, 0.33, 0.57, 1];
+const REST = [0.1, 0.3, 0.45, 0.83, 1];
 
 const seg = (v: number, a: number, b: number) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 
@@ -404,7 +413,7 @@ const Tokens = ({ phase, typed }: { phase: Phase['tok']; typed: number }) => {
         'pointer-events-none absolute flex',
         phase === 'prompt' || phase === 'tokens'
           ? 'inset-x-4 inset-y-0 flex-wrap content-center items-end justify-center'
-          : 'inset-x-4 top-[22%] flex-wrap items-start justify-center md:inset-y-0 md:left-[6%] md:right-auto md:top-0 md:flex-col md:flex-nowrap md:items-start md:justify-center',
+          : 'inset-x-4 top-[22%] flex-wrap items-start justify-center md:bottom-0 md:left-[6%] md:right-auto md:top-[26%] md:flex-col md:flex-nowrap md:items-start md:justify-center',
         phase === 'tokens' ? 'gap-2 sm:gap-3' : phase === 'column' ? 'gap-1.5 md:gap-2' : 'gap-0',
         phase === 'hidden' && 'opacity-0 transition-opacity duration-500'
       )}
@@ -575,82 +584,164 @@ const Decode = ({ dec, show }: { dec: number; show: boolean }) => {
   );
 };
 
-const Act = ({ show, grow }: { show: boolean; grow: MotionValue<number> }) => (
-  <motion.div
-    initial={false}
-    animate={{ opacity: show ? 1 : 0, y: show ? 0 : 30 }}
-    transition={{ duration: 0.5 }}
-    className={cn('absolute inset-x-5 top-[30%] sm:inset-x-8 md:left-[8%] md:right-[8%] md:top-[30%]', !show && 'pointer-events-none')}
+const Hi = ({ g, href, tab, children }: { g: number; href: Route; tab: number; children: string }) => (
+  <Link
+    href={href}
+    tabIndex={tab}
+    className="focus-ring rounded underline decoration-2 underline-offset-[0.14em] transition-opacity hover:opacity-80"
+    style={{ color: GROUPS[g].color, textDecorationColor: `${GROUPS[g].color}66` }}
   >
-    <p className="font-mono text-[11px] text-white/45 sm:text-[12px]">p(next step | you read this far)</p>
-    <ul className="mt-4 border-b border-white/10">
-      {ACTIONS.map((a) => (
-        <li key={a.href}>
-          <Link
-            href={a.href}
-            tabIndex={show ? 0 : -1}
-            className="focus-ring group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-t border-white/10 py-3 text-white sm:grid-cols-[minmax(0,240px)_minmax(0,1fr)_auto] sm:gap-x-8 sm:py-4"
-          >
-            <span className="flex items-baseline gap-3">
-              <span className="text-[clamp(1.8rem,4.4vw,4rem)] font-semibold leading-none tracking-[-0.05em] transition-transform duration-500 group-hover:translate-x-2">
+    {children}
+  </Link>
+);
+
+const Act = ({ show, grow, onReplay }: { show: boolean; grow: MotionValue<number>; onReplay: () => void }) => {
+  const tab = show ? 0 : -1;
+  return (
+    <motion.div
+      initial={false}
+      animate={{ opacity: show ? 1 : 0, y: show ? 0 : 30 }}
+      transition={{ duration: 0.5 }}
+      className={cn(
+        'absolute inset-x-5 bottom-24 top-14 flex flex-col justify-center sm:inset-x-8 sm:top-16 md:left-[7%] md:right-[7%]',
+        !show && 'pointer-events-none'
+      )}
+    >
+      <p className="font-mono text-[11px] text-white/45 sm:text-[12px]">output</p>
+      <p className="mt-2 max-w-[34ch] text-[clamp(1.3rem,2.9vw,2.6rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-white">
+        I&apos;m an AI engineer studying CS at <Hi g={0} href="/about" tab={tab}>NTU</Hi>. Most recently ML at{' '}
+        <Hi g={0} href="/about" tab={tab}>Panasonic Research</Hi>. Now building <Hi g={1} href={"/projects/soft-launch" as Route} tab={tab}>Soft Launch</Hi>.
+        Open to work in <Hi g={3} href="/contact" tab={tab}>Singapore</Hi>.
+      </p>
+      <p className="mt-6 font-mono text-[11px] text-white/45 sm:mt-8 sm:text-[12px]">p(next step)</p>
+      <ul className="mt-2 border-b border-white/10">
+        {ACTIONS.map((a) => (
+          <li key={a.href}>
+            <Link
+              href={a.href}
+              tabIndex={tab}
+              className="focus-ring group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-t border-white/10 py-2.5 text-white sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)_auto] sm:gap-x-8 sm:py-3"
+            >
+              <span className="text-[clamp(1.5rem,3.2vw,2.9rem)] font-semibold leading-none tracking-[-0.05em] transition-transform duration-500 group-hover:translate-x-2">
                 {a.label}
               </span>
-            </span>
-            <span className="relative order-3 col-span-2 mt-2 h-2 overflow-hidden rounded-full bg-white/10 sm:order-none sm:col-span-1 sm:mt-0 sm:h-3">
-              <motion.span
-                className="absolute inset-y-0 left-0 origin-left rounded-full bg-white/70 transition-colors group-hover:bg-[#FF7A2F]"
-                style={{ width: `${a.p * 100 * 2}%`, scaleX: grow }}
-              />
-            </span>
-            <span className="flex items-center gap-3 font-mono text-[13px] text-white/60">
-              <span className="hidden text-white/40 lg:inline">{a.note}</span>
-              {a.p.toFixed(2)}
-              <ArrowUpRight className="h-5 w-5 text-white transition-transform duration-300 group-hover:rotate-45" />
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-    <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-white/55">
-      <button
-        type="button"
-        tabIndex={show ? 0 : -1}
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 text-white transition hover:bg-white/10"
-      >
-        <RotateCcw className="h-3.5 w-3.5" /> Sample again
-      </button>
-      <a href={`mailto:${profile.email}`} tabIndex={show ? 0 : -1} className="focus-ring rounded underline decoration-white/30 underline-offset-4 hover:text-white">
-        {profile.email}
-      </a>
-    </div>
-  </motion.div>
-);
+              <span className="relative order-3 col-span-2 mt-2 h-1.5 overflow-hidden rounded-full bg-white/10 sm:order-none sm:col-span-1 sm:mt-0 sm:h-2.5">
+                <motion.span
+                  className="absolute inset-y-0 left-0 origin-left rounded-full bg-white/70 transition-colors group-hover:bg-[#FF7A2F]"
+                  style={{ width: `${a.p * 100 * 2}%`, scaleX: grow }}
+                />
+              </span>
+              <span className="flex items-center gap-3 font-mono text-[13px] text-white/60">
+                <span className="hidden text-white/40 lg:inline">{a.note}</span>
+                {a.p.toFixed(2)}
+                <ArrowUpRight className="h-5 w-5 text-white transition-transform duration-300 group-hover:rotate-45" />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-white/55 sm:mt-5">
+        <button
+          type="button"
+          tabIndex={tab}
+          onClick={onReplay}
+          className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 text-white transition hover:bg-white/10"
+        >
+          <RotateCcw className="h-3.5 w-3.5" /> Run it again
+        </button>
+        <a
+          href={profile.resumeUrl}
+          download
+          tabIndex={tab}
+          className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 text-white transition hover:bg-white/10"
+        >
+          <Download className="h-3.5 w-3.5" /> Résumé PDF
+        </a>
+        <a href={`mailto:${profile.email}`} tabIndex={tab} className="focus-ring hidden rounded underline decoration-white/30 underline-offset-4 hover:text-white sm:inline">
+          {profile.email}
+        </a>
+      </div>
+    </motion.div>
+  );
+};
 
 /* ── The whole thing ──────────────────────────────────────────────────── */
 
 export const ForwardPass = () => {
-  const ref = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const { ok, mounted } = useMotionOk();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const progress = useMotionValue(0);
   const [phase, setPhase] = useState<Phase>(phaseOf(0));
+  const [playing, setPlaying] = useState(false);
   const typed = useTyped(ok, mounted);
   const pointer = useRef({ x: 0, y: 0, in: false });
   const flashes = useRef<Record<string, number>>({});
   const projected = useRef<Proj[]>([]);
   const hover = useRef(-1);
   const prevDec = useRef(0);
-  const actGrow = useTransform(scrollYProgress, [0.85, 0.95], [0, 1]);
-  const barX = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const ctrl = useRef<AnimationPlaybackControls | null>(null);
+  const touched = useRef(false);
+  const [held, setHeld] = useState(false);
+  const actGrow = useTransform(progress, [0.86, 0.97], [0, 1]);
 
-  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+  useMotionValueEvent(progress, 'change', (v) => {
     const next = phaseOf(v);
     setPhase((cur) =>
       cur.stage === next.stage && cur.tok === next.tok && cur.head === next.head && cur.dec === next.dec ? cur : next
     );
   });
+
+  const stop = () => {
+    ctrl.current?.stop();
+    ctrl.current = null;
+    setPlaying(false);
+  };
+  const play = (from?: number) => {
+    ctrl.current?.stop();
+    if (from !== undefined) progress.set(from);
+    if (progress.get() >= 1) progress.set(0);
+    ctrl.current = animate(progress, 1, {
+      duration: (1 - progress.get()) * DURATION,
+      ease: 'linear',
+      onComplete: () => setPlaying(false)
+    });
+    setPlaying(true);
+  };
+  const jump = (i: number) => {
+    touched.current = true;
+    setHeld(true);
+    if (!ok || i === 4) {
+      stop();
+      progress.set(ok ? START[i] : REST[i]);
+      return;
+    }
+    play(START[i]);
+  };
+  const toggle = () => {
+    const wasRunning = running;
+    touched.current = true;
+    setHeld(true);
+    if (wasRunning) stop();
+    else play();
+  };
+
+  // Reduced motion rests on the answer. Otherwise the pass starts once the prompt has typed itself.
+  useEffect(() => {
+    if (!mounted) return;
+    if (!ok) {
+      progress.set(1);
+      return;
+    }
+    if (touched.current || typed < PROMPT_TEXT.length) return;
+    const id = setTimeout(() => {
+      if (!touched.current) play();
+    }, 450);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted, ok, typed >= PROMPT_TEXT.length]);
+
+  useEffect(() => () => ctrl.current?.stop(), []);
 
   // When a decoded token names something in the space, that point lights up.
   useEffect(() => {
@@ -679,8 +770,12 @@ export const ForwardPass = () => {
     return best;
   };
 
+  const done = phase.stage === 4;
+  // While the prompt types itself the pass is already "running", so offer pause, not play.
+  const running = playing || (ok && !held && progress.get() === 0);
+
   return (
-    <section ref={ref} aria-labelledby="fp-title" className={cn(BLEED, 'h-[560vh] md:h-[640vh]')}>
+    <section aria-labelledby="fp-title" className={BLEED}>
       {/* Plain text for screen readers and search engines */}
       <div className="sr-only">
         <h1 id="fp-title">Yashwardhan Singh Tomar, AI engineer</h1>
@@ -688,18 +783,11 @@ export const ForwardPass = () => {
           I&apos;m an AI engineer studying CS at NTU. Most recently ML at Panasonic Research. Now building Soft Launch.
           Open to work in Singapore.
         </p>
-        <ul>
-          {ACTIONS.map((a) => (
-            <li key={a.href}>
-              <Link href={a.href}>{a.label}</Link>
-            </li>
-          ))}
-        </ul>
       </div>
 
       <div
         ref={stageRef}
-        className="sticky top-3 h-[calc(100svh-24px)] overflow-hidden rounded-[22px] bg-[#0A0A0B] text-white sm:rounded-[32px]"
+        className="relative h-[calc(100svh-150px)] max-h-[880px] min-h-[600px] overflow-hidden rounded-[22px] bg-[#0A0A0B] text-white sm:h-[calc(100svh-170px)] sm:rounded-[32px]"
         onPointerMove={(e) => {
           const { x, y } = local(e);
           pointer.current = { x, y, in: true };
@@ -712,13 +800,14 @@ export const ForwardPass = () => {
           hover.current = -1;
         }}
         onClick={(e) => {
+          if ((e.target as HTMLElement).closest('a,button')) return;
           const { x, y } = local(e);
           const h = pick(x, y);
           if (h >= 0) router.push(CONCEPTS[h].href as never);
         }}
       >
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_60%_50%,rgba(255,122,47,0.10),transparent_70%)]" />
-        <Space progress={scrollYProgress} pointer={pointer} flashes={flashes} projected={projected} hover={hover} ok={ok} />
+        <Space progress={progress} pointer={pointer} flashes={flashes} projected={projected} hover={hover} ok={ok} />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_50%,transparent_55%,rgba(0,0,0,0.55))]" />
 
         {/* viewport corners */}
@@ -741,38 +830,60 @@ export const ForwardPass = () => {
           <span className="sm:hidden">layer {phase.stage + 1}/5</span>
         </div>
 
-        <Caption stage={phase.stage} head={phase.head} />
+        {!done && <Caption stage={phase.stage} head={phase.head} />}
         <Tokens phase={phase.tok} typed={typed} />
         <Matrix head={phase.head} show={phase.stage === 2} />
         <Decode dec={phase.dec} show={phase.stage === 3} />
-        <Act show={phase.stage === 4} grow={actGrow} />
+        <Act show={done} grow={actGrow} onReplay={() => jump(0)} />
 
-        {/* scroll hint */}
-        <motion.div
-          aria-hidden
-          initial={false}
-          animate={{ opacity: phase.stage === 0 && phase.tok === 'prompt' && typed >= PROMPT_TEXT.length ? 1 : 0 }}
-          className="pointer-events-none absolute inset-x-0 bottom-20 flex flex-col items-center gap-3 text-[13px] text-white/60"
-        >
-          <span className="relative h-9 w-[22px] rounded-full border border-white/40">
-            <span className="absolute left-1/2 top-1.5 h-2 w-[3px] -translate-x-1/2 rounded-full bg-white" style={{ animation: 'fp-wheel 1.6s ease-in-out infinite' }} />
-          </span>
-          Scroll to run the forward pass
-        </motion.div>
-
-        {/* HUD: bottom progress through the five layers */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-6">
-          <div className="relative h-[3px] overflow-hidden rounded-full bg-white/10">
-            <motion.div className="absolute inset-0 origin-left bg-[#FF7A2F]" style={{ scaleX: barX }} />
+        {/* Controls: play or pause, jump to any stage, skip to the answer */}
+        <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 sm:inset-x-7 sm:bottom-5 sm:gap-4">
+          {ok && (
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={running ? 'Pause' : done ? 'Run it again' : 'Play'}
+              className="focus-ring grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+            >
+              {running ? <Pause className="h-4 w-4" /> : done ? <RotateCcw className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}
+            </button>
+          )}
+          <div className="min-w-0 flex-1">
+            <div aria-hidden className="relative h-[3px] overflow-hidden rounded-full bg-white/10">
+              <motion.div className="absolute inset-0 origin-left bg-[#FF7A2F]" style={{ scaleX: progress }} />
+            </div>
+            <div className="mt-1 grid grid-cols-5" role="group" aria-label="Jump to a stage">
+              {STAGES.map((s, i) => (
+                <button
+                  key={s.n}
+                  type="button"
+                  onClick={() => jump(i)}
+                  aria-current={i === phase.stage ? 'step' : undefined}
+                  className={cn(
+                    'focus-ring rounded py-1 text-left font-mono text-[11px] transition-colors hover:text-white',
+                    i === phase.stage ? 'text-white' : i < phase.stage ? 'text-white/45' : 'text-white/30'
+                  )}
+                >
+                  <span className="sm:hidden">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="hidden sm:inline">
+                    {String(i + 1).padStart(2, '0')} {s.n}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="mt-2 flex justify-between font-mono text-[10px] sm:text-[11px]">
-            {STAGES.map((s, i) => (
-              <span key={s.n} className={cn('transition-colors duration-300', i === phase.stage ? 'text-white' : i < phase.stage ? 'text-white/45' : 'text-white/25')}>
-                <span className="hidden sm:inline">{String(i + 1).padStart(2, '0')} </span>
-                {s.n}
-              </span>
-            ))}
-          </div>
+          <button
+            type="button"
+            onClick={() => jump(4)}
+            tabIndex={done ? -1 : 0}
+            aria-hidden={done}
+            className={cn(
+              'focus-ring inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[13px] font-medium text-black transition hover:bg-white/85',
+              done && 'invisible'
+            )}
+          >
+            Skip <ArrowRight className="h-3.5 w-3.5" />
+          </button>
         </div>
       </div>
     </section>
