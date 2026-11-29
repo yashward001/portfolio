@@ -10,21 +10,21 @@ import { Fig, useTimeline } from '../kit';
 /* A toy price-time-priority engine that really runs in the page, so the replay check is real:
    same commands → same events → same 64-bit state hash. */
 
-type Side = 'B' | 'S';
-type Cmd =
+export type Side = 'B' | 'S';
+export type Cmd =
   | { t: 'New'; id: number; side: Side; px: number; qty: number }
   | { t: 'Cancel'; id: number }
   | { t: 'Modify'; id: number; qty: number };
-type Ev =
+export type Ev =
   | { t: 'Ack'; id: number }
   | { t: 'Reject'; id: number }
   | { t: 'Fill'; maker: number; taker: number; px: number; qty: number }
   | { t: 'Cancelled'; id: number }
   | { t: 'Modified'; id: number; qty: number };
-type Order = { id: number; side: Side; px: number; qty: number };
-type Book = { bids: Map<number, Order[]>; asks: Map<number, Order[]> };
+export type Order = { id: number; side: Side; px: number; qty: number };
+export type Book = { bids: Map<number, Order[]>; asks: Map<number, Order[]> };
 
-const COMMANDS: Cmd[] = [
+export const COMMANDS: Cmd[] = [
   { t: 'New', id: 1, side: 'S', px: 101, qty: 5 },
   { t: 'New', id: 2, side: 'S', px: 102, qty: 3 },
   { t: 'New', id: 3, side: 'S', px: 101, qty: 2 },
@@ -120,8 +120,8 @@ const run = () => {
 };
 
 // Record once and replay independently: two separate engine runs over the same log.
-const RECORD = run();
-const REPLAY = run();
+export const RECORD = run();
+export const REPLAY = run();
 const N = COMMANDS.length;
 const LADDER = [103, 102, 101, 100, 99];
 
@@ -132,14 +132,14 @@ const T = [
   0.2 + N * 1.05 + 2.2 + N * 0.14 + 0.5 // 2N+1 verified
 ];
 
-const cmdText = (c: Cmd) =>
+export const cmdText = (c: Cmd) =>
   c.t === 'New'
     ? `New  #${c.id} ${c.side === 'B' ? 'BUY ' : 'SELL'} ${c.qty}@${c.px}`
     : c.t === 'Cancel'
       ? `Cancel #${c.id}`
       : `Modify #${c.id} qty=${c.qty}`;
 
-const evText = (e: Ev) =>
+export const evText = (e: Ev) =>
   e.t === 'Fill'
     ? `Fill  #${e.maker}←#${e.taker} ${e.qty}@${e.px}`
     : e.t === 'Modified'

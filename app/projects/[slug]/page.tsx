@@ -8,6 +8,7 @@ import remarkGfm from 'remark-gfm';
 
 import { mdxComponents } from '@/components/mdx/mdx-components';
 import { AtlasHero } from '@/components/mdx/projects/atlas-hero';
+import { NanoHero } from '@/components/mdx/projects/nano-show';
 import { getProjectBySlug, getProjects } from '@/lib/content';
 import { cn, formatDate, repoUrl } from '@/lib/utils';
 
@@ -61,6 +62,12 @@ export default function ProjectDetailPage({
 
       {wideHero ? (
         <AtlasHero
+          meta={`${project.role} · ${formatDate(project.date)} · ${project.readingMinutes} min read`}
+          stack={project.stack}
+          repo={repo}
+        />
+      ) : project.slug === 'nanoexchange-trading-platform' ? (
+        <NanoHero
           meta={`${project.role} · ${formatDate(project.date)} · ${project.readingMinutes} min read`}
           stack={project.stack}
           repo={repo}

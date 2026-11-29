@@ -8,6 +8,7 @@ import {
   AtlasStateMachine
 } from '@/components/mdx/projects/atlas';
 import { AtlasBeat, AtlasJourney, AtlasStats } from '@/components/mdx/projects/atlas-film';
+import { NanoRepo, NanoTape } from '@/components/mdx/projects/nano-show';
 import { LeakSafeWindows, ThresholdExplorer } from '@/components/mdx/projects/credit';
 import { CropPlanner } from '@/components/mdx/projects/farmora';
 import { PetRadar } from '@/components/mdx/projects/fetchmehome';
@@ -61,6 +62,8 @@ export const mdxComponents: MDXComponents = {
   MechanismSplit,
   // per-project figures
   AtlasJourney,
+  NanoTape,
+  NanoRepo,
   AtlasBeat,
   AtlasStats,
   AtlasStateMachine,

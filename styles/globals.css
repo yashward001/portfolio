@@ -220,3 +220,13 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* NanoExchange hero: headline lines rise out of a mask */
+@keyframes nx-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}

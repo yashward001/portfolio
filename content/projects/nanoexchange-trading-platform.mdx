@@ -15,7 +15,7 @@ stack:
   - Ninja
   - CTest
   - clang-format
-impactMetric: "Deterministic replay integrity: same command stream -> same events -> same final state hash"
+impactMetric: "Deterministic replay integrity: the same command stream always gives the same events and the same final state hash"
 featured: true
 cover: "/images/project-streammesh.svg"
 links:
@@ -23,61 +23,27 @@ links:
 sortImpact: 92
 ---
 
-## Problem
+Most matching-engine demos chase raw throughput and skip determinism, replay and auditability, which makes correctness hard to check against real command streams. NanoExchange goes the other way: run the same commands twice and you get the same events and the same final state hash, every time.
 
-Most matching engine demos optimize for raw throughput but skip determinism, replayability, and auditability. That makes debugging and correctness validation difficult under real command streams.
+Scroll, and follow one command stream through the engine.
 
-## Constraints
+<NanoTape />
 
-- Deterministic execution across repeated runs
-- Explicit domain models for commands, events, and book state
-- Replayable binary logs with integrity checks
-- Strong confidence via focused unit coverage of core behavior
+## Watch a full run
 
-## Approach
-
-I built a deterministic engine path where the same command stream always yields the same event stream and final state hash. The architecture follows clean domain boundaries and event-sourced replay.
-
-Here's that guarantee as a toy you can watch: a dozen commands go through a small price-time-priority book, the events and final state are hashed, and then the log is replayed through a fresh engine.
+Twelve commands through a toy version of the engine, recorded and then replayed. It runs in your browser, so the hashes are computed live.
 
 <OrderBookReplay />
 
-## Architecture
+## Where it lives
 
-<NanoRail />
+<NanoRepo />
 
-- **Core domain (`src/core`)**
-  - `command.h`: fixed-width command model (`New`, `Cancel`, `Modify`)
-  - `event.h`: fixed-width event model (`Ack`, `Reject`, `Fill`, `Cancelled`, `Modified`)
-  - `order_book.*`: price levels + FIFO queues + order ID index
-  - `matching_engine.*`: command handling, matching logic, event emission
-  - `state_hash.*`: deterministic 64-bit state hash
-  - `types.h`: aliases (`OrderId`, `Price`, `Qty`, `Side`)
-- **I/O (`src/io`)**
-  - `binary_log.*`: binary writer/reader with `NXLG` header and `NXTL` trailer
-- **Tools (`tools`)**
-  - `record_demo.cpp`: reproducible command stream generator + logger
-  - `replay.cpp`: replay + final hash verification
-- **Tests (`tests/unit`)**
-  - wire types, order book, matching fills, engine events, hashing, log roundtrip
+## The trade-off
 
-## Key Technical Choices
+Fixed-width types and strict layouts make the engine less flexible, and that’s deliberate: they’re what make every run reproducible and every log auditable. Unit tests cover the wire types, order book, matching fills, engine events, hashing and log round trips.
 
-1. **Price-time priority with explicit buy/sell semantics** to keep matching behavior predictable.
-2. **Fixed-width, trivially copyable command/event types** for fast logging and deterministic binary roundtrips.
-3. **Integer ticks/lots (`int64_t`)** to avoid floating-point drift.
-4. **Deterministic snapshot ordering for state hash**
-   - asks: low -> high (FIFO)
-   - bids: high -> low (FIFO)
+## What I’d do next
 
-Tradeoff: stricter type/layout constraints reduce flexibility but significantly improve reproducibility and auditability.
-
-## Results
-
-- Deterministic replay guarantees on recorded streams (`hash OK` parity between record and replay).
-- Event-sourced binary logs suitable for audit and correctness verification.
-- Test-first confidence across wire format, matching behavior, hashing, and log integrity.
-
-## What I'd Do Next
-
-I would extend benchmark coverage (`nx_bench`, `nx_latency_bench`) into automated CI trend tracking and add multi-instrument simulation scenarios for broader stress validation.
+- **Benchmarks in CI:** turn `nx_bench` and `nx_latency_bench` into tracked trends on every commit.
+- **More instruments:** multi-instrument simulations for broader stress testing.
