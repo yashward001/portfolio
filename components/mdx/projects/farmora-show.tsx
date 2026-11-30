@@ -20,7 +20,8 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '
 const grotesk = Space_Grotesk({ subsets: ['latin'], weight: ['500', '600', '700'], display: 'swap' });
 const G = grotesk.className;
 
-const BLEED = 'relative ml-[calc(50%_-_50vw_+_12px)] w-[calc(100vw_-_24px)]';
+/* Edge to edge, square: brand bands run the full width of the screen. */
+const BLEED = 'relative ml-[calc(50%_-_50vw)] w-screen';
 const INNER = 'mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-14';
 
 const LIME = '#DCE96C';
@@ -264,7 +265,7 @@ export const FmHero = ({
   pitch?: string;
   deck?: string;
 }) => (
-  <header className={cn(BLEED, jakarta.className, 'mt-8 overflow-hidden rounded-[36px] bg-[#06110c] text-[#F4FAF0]')}>
+  <header className={cn(BLEED, jakarta.className, 'mt-8 overflow-hidden bg-[#06110c] text-[#F4FAF0]')}>
     <div
       aria-hidden
       className="absolute inset-0 bg-[radial-gradient(55%_45%_at_85%_8%,rgba(220,233,108,0.16),transparent_70%),radial-gradient(40%_40%_at_5%_100%,rgba(111,208,140,0.14),transparent_70%)]"
@@ -471,7 +472,7 @@ const MiniStorm = ({ go }: { go: boolean }) => {
 };
 
 export const FmNumbers = () => (
-  <section className={cn(BLEED, jakarta.className, 'not-prose my-16 overflow-hidden rounded-[36px] bg-[#F4FAF0] text-[#0b1d16]')}>
+  <section className={cn(BLEED, jakarta.className, 'not-prose my-16 overflow-hidden bg-[#F4FAF0] text-[#0b1d16]')}>
     <div className={cn(INNER, 'py-14 lg:py-20')}>
       <Eyebrow className="text-[#C2410C]">The problem</Eyebrow>
       <h2 className={cn(G, 'mt-4 text-[clamp(2.6rem,7vw,6.2rem)] font-bold leading-[0.92] tracking-[-0.05em]')}>
@@ -1013,7 +1014,7 @@ export const FmVine = () => {
   const { scrollYProgress } = useScroll({ target: vine, offset: ['start 70%', 'end 75%'] });
   const { mounted, ok } = useMotionOk();
   return (
-    <section className={cn(BLEED, jakarta.className, 'not-prose my-16 overflow-hidden rounded-[36px] bg-[#06110c] text-[#F4FAF0]')}>
+    <section className={cn(BLEED, jakarta.className, 'not-prose my-16 overflow-hidden bg-[#06110c] text-[#F4FAF0]')}>
       <div className={cn(INNER, 'pt-14 lg:pt-20')}>
         <div className="lg:text-center">
           <span className="inline-flex lg:justify-center">
@@ -1189,7 +1190,7 @@ export const FmOdds = () => {
   return (
     <section
       ref={ref}
-      className={cn(BLEED, jakarta.className, 'not-prose my-16 overflow-hidden rounded-[36px] bg-[#DCE96C] text-[#0b1d16]')}
+      className={cn(BLEED, jakarta.className, 'not-prose my-16 overflow-hidden bg-[#DCE96C] text-[#0b1d16]')}
     >
       <div className={cn(INNER, 'grid grid-cols-1 gap-10 py-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14 lg:py-20')}>
         <div className="min-w-0">
@@ -1259,7 +1260,7 @@ const SHADES = ['#0b1d16', '#14382b', '#24503a', '#3f7d52', LIME];
 export const FmTerraces = () => {
   const { ref, go } = useSeen(0.35);
   return (
-    <section className={cn(BLEED, jakarta.className, 'not-prose my-16 overflow-hidden rounded-[36px] bg-[#F4FAF0] text-[#0b1d16]')}>
+    <section className={cn(BLEED, jakarta.className, 'not-prose my-16 overflow-hidden bg-[#F4FAF0] text-[#0b1d16]')}>
       <div ref={ref} className={cn(INNER, 'py-14 lg:py-20')}>
         <Eyebrow className="text-[#3f7d52]">Business model</Eyebrow>
         <h2 className={cn(G, 'mt-4 text-[clamp(2.8rem,7.4vw,6.4rem)] font-bold leading-[0.9] tracking-[-0.055em]')}>
@@ -1358,7 +1359,7 @@ const TEAM = [
 export const FmFinale = () => {
   const { ref, go } = useSeen(0.4);
   return (
-    <section className={cn(BLEED, jakarta.className, 'not-prose my-16 overflow-hidden rounded-[36px] bg-[#06110c] text-[#F4FAF0]')}>
+    <section className={cn(BLEED, jakarta.className, 'not-prose my-16 overflow-hidden bg-[#06110c] text-[#F4FAF0]')}>
       <div className={cn(INNER, 'py-14 lg:py-20')}>
         <Eyebrow className="text-[#DCE96C]">See it run</Eyebrow>
         <h2 className={cn(G, 'mt-4 text-[clamp(2.6rem,6.6vw,5.6rem)] font-bold leading-[0.92] tracking-[-0.05em]')}>

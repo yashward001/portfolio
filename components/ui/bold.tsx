@@ -7,9 +7,9 @@ import { cn } from '@/lib/utils';
 
 /* Shared building blocks for the big, full bleed pages (home, projects). */
 
-/** Breaks out of the 920px column to the full viewport, minus a 12px gutter. */
-export const BLEED = 'relative ml-[calc(50%_-_50vw_+_12px)] w-[calc(100vw_-_24px)]';
-export const INNER = 'mx-auto max-w-[1240px] px-1 sm:px-6 lg:px-10';
+/** Breaks out of the 920px column to the full viewport, edge to edge. */
+export const BLEED = 'relative ml-[calc(50%_-_50vw)] w-screen';
+export const INNER = 'mx-auto max-w-[1240px] px-4 sm:px-9 lg:px-[52px]';
 export const EASE = 'cubic-bezier(0.22,1,0.36,1)';
 
 /* ── Small pieces ─────────────────────────────────────────────────────── */

@@ -336,7 +336,7 @@ const ResearchCard = ({ r, i }: { r: (typeof RESEARCH)[number]; i: number }) => 
   const { ok } = useMotionOk();
   const Art = r.Art;
   return (
-    <li ref={ref} className="flex flex-col overflow-hidden rounded-[26px] bg-[#121212] text-white sm:rounded-[32px]">
+    <li ref={ref} className={cn('flex flex-col text-white', i > 0 && 'border-t border-white/10 md:border-l md:border-t-0')}>
       <div className="aspect-[300/170] w-full border-b border-white/10 bg-[radial-gradient(120%_100%_at_50%_0%,#2a2a2a,#121212)]">
         <Art run={ok && inView} />
       </div>
@@ -350,19 +350,19 @@ const ResearchCard = ({ r, i }: { r: (typeof RESEARCH)[number]; i: number }) => 
 };
 
 const Exploring = () => (
-  <section className={cn(BLEED, 'mt-28 sm:mt-36')} aria-labelledby="exploring">
+  <section className={cn(BLEED, 'mt-28 bg-[#121212] pt-20 text-white sm:mt-36 sm:pt-28')} aria-labelledby="exploring">
     <div className={INNER}>
       <h2 id="exploring" className={H2}>
         What I&apos;m
         <br />
         exploring<Dot />
       </h2>
-      <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-        {RESEARCH.map((r, i) => (
-          <ResearchCard key={r.title} r={r} i={i} />
-        ))}
-      </ul>
     </div>
+    <ul className="mt-12 grid grid-cols-1 border-t border-white/10 md:grid-cols-3">
+      {RESEARCH.map((r, i) => (
+        <ResearchCard key={r.title} r={r} i={i} />
+      ))}
+    </ul>
   </section>
 );
 
@@ -378,9 +378,10 @@ const Recognition = () => {
           <br />
           roles<Dot />
         </h2>
-        <div className="mt-10 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+      </div>
+        <div className="mt-10 grid border-y border-black/10 lg:grid-cols-[1.4fr_1fr]">
           {award && (
-            <div className="relative overflow-hidden rounded-[26px] bg-accent p-7 text-white sm:rounded-[32px] sm:p-10">
+            <div className="relative overflow-hidden bg-accent px-5 py-12 text-white sm:px-10 sm:py-16 lg:pl-[max(2.5rem,calc(50vw-620px))]">
               <Trophy aria-hidden className="absolute -right-6 -top-6 h-48 w-48 rotate-12 opacity-[0.12]" strokeWidth={1.2} />
               <p className="text-[clamp(5rem,13vw,10rem)] font-semibold leading-[0.8] tracking-[-0.07em]">1st</p>
               <p className="mt-6 text-[clamp(1.3rem,2.4vw,2rem)] font-semibold leading-tight tracking-[-0.03em]">
@@ -410,9 +411,15 @@ const Recognition = () => {
               </div>
             </div>
           )}
-          <ul className="flex flex-col gap-4">
+          <ul className="flex flex-col">
             {profile.leadership.map((l, i) => (
-              <li key={l.role + l.org} className="card group flex flex-1 flex-col justify-between p-7 sm:p-8">
+              <li
+                key={l.role + l.org}
+                className={cn(
+                  'group flex flex-1 flex-col justify-between px-5 py-10 sm:px-10 lg:pr-[max(2.5rem,calc(50vw-620px))]',
+                  i > 0 && 'border-t border-black/10'
+                )}
+              >
                 <span className="font-mono text-[12px] text-subtle">Leadership {String(i + 1).padStart(2, '0')}</span>
                 <div className="mt-8">
                   <p className="text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold leading-none tracking-[-0.045em] transition-colors group-hover:text-accent">
@@ -424,7 +431,6 @@ const Recognition = () => {
             ))}
           </ul>
         </div>
-      </div>
     </section>
   );
 };
@@ -448,7 +454,7 @@ const SkillGroup = ({ g, gi }: { g: { category: string; items: string[] }; gi: n
             initial={false}
             animate={show ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 14, scale: 0.9 }}
             transition={{ delay: ok ? k * 0.05 + gi * 0.08 : 0, type: 'spring', stiffness: 380, damping: 24 }}
-            className="cursor-default rounded-full border border-black/10 bg-card px-4 py-2 text-[15px] font-medium shadow-chip transition-colors hover:border-accent hover:text-accent sm:text-[16px]"
+            className="glass-chip cursor-default rounded-full px-4 py-2 text-[15px] font-medium transition-colors hover:text-accent sm:text-[16px]"
           >
             {s}
           </motion.li>
@@ -483,12 +489,12 @@ const Outside = () => (
         <br />
         of code<Dot />
       </h2>
-      <AttentionField className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    </div>
+      <AttentionField className="hairline-grid mt-10 grid grid-cols-1 border-y border-black/10 lg:grid-cols-3">
         <PlaylistCard wave={0} />
         <CollectionCard wave={1} />
         <LocationCard wave={2} />
       </AttentionField>
-    </div>
   </section>
 );
 

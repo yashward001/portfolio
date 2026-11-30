@@ -183,7 +183,7 @@ const Body = () => {
       <div ref={ref} className={cn(INNER, 'grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16')}>
         <nav
           aria-label="Résumé sections"
-          className="no-scrollbar sticky top-0 z-20 -mx-1 flex gap-1 overflow-x-auto bg-bg/90 px-1 py-3 backdrop-blur lg:top-24 lg:mx-0 lg:block lg:self-start lg:overflow-visible lg:bg-transparent lg:p-0 lg:backdrop-blur-0"
+          className="no-scrollbar sticky top-[84px] z-20 flex gap-0.5 overflow-x-auto rounded-full p-1 max-lg:glass-chip sm:top-[88px] lg:top-28 lg:block lg:self-start lg:overflow-visible lg:rounded-none lg:p-0"
         >
           <div className="relative hidden lg:mb-6 lg:block">
             <div className="h-1 w-full rounded-full bg-black/10" />
@@ -194,17 +194,25 @@ const Body = () => {
               key={s.id}
               href={`#${s.id}`}
               className={cn(
-                'focus-ring flex shrink-0 items-center gap-3 rounded-full px-3.5 py-1.5 text-[14px] transition lg:rounded-lg lg:px-0 lg:py-2 lg:text-[17px]',
-                active === s.id ? 'bg-fg text-white lg:bg-transparent lg:font-semibold lg:text-fg' : 'text-muted hover:text-fg'
+                'focus-ring relative flex shrink-0 items-center gap-3 rounded-full px-4 py-2 text-[14px] font-medium transition-colors lg:rounded-lg lg:px-0 lg:py-2 lg:text-[17px] lg:font-normal',
+                active === s.id ? 'text-white lg:font-semibold lg:text-fg' : 'text-muted hover:text-fg'
               )}
             >
+              {active === s.id && (
+                <motion.span
+                  layoutId="resume-lens"
+                  aria-hidden
+                  transition={{ type: 'spring', stiffness: 420, damping: 34, mass: 0.7 }}
+                  className="absolute inset-0 rounded-full bg-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] lg:hidden"
+                />
+              )}
               <span
                 className={cn(
                   'hidden h-px bg-current transition-all duration-500 lg:block',
                   active === s.id ? 'w-10 bg-accent' : 'w-4'
                 )}
               />
-              {s.label}
+              <span className="relative">{s.label}</span>
             </a>
           ))}
         </nav>
@@ -242,7 +250,7 @@ const Body = () => {
             <div className="grid gap-4 sm:grid-cols-2">
               {profile.leadership.map((l, i) => (
                 <Reveal key={l.role + l.org} i={i}>
-                  <div className="card p-6">
+                  <div className="border-t border-black/15 pt-5">
                     <p className="text-[clamp(1.4rem,2.2vw,1.9rem)] font-semibold leading-tight tracking-[-0.035em]">{l.role}</p>
                     <p className="mt-1 text-[15px] text-muted">{l.org}</p>
                   </div>
@@ -253,7 +261,7 @@ const Body = () => {
           <Block id="awards" title="Awards" onActive={setActive}>
             {award.map((a) => (
               <Reveal key={a.title}>
-                <div className="flex flex-col gap-6 rounded-[26px] bg-[#121212] p-7 text-white sm:flex-row sm:items-end sm:justify-between sm:p-9">
+                <div className="flex flex-col gap-6 bg-[#121212] p-7 text-white sm:flex-row sm:items-end sm:justify-between sm:p-9">
                   <div className="max-w-xl">
                     <p className="text-[clamp(3.5rem,8vw,6rem)] font-semibold leading-[0.8] tracking-[-0.07em] text-accent">1st</p>
                     <p className="mt-5 text-[clamp(1.2rem,2vw,1.6rem)] font-semibold leading-tight">{a.title}</p>
@@ -287,12 +295,12 @@ const Body = () => {
 
 const TakeIt = () => (
   <section className={cn(BLEED, 'mt-24 sm:mt-32')}>
-    <div className={INNER}>
       <a
         href={profile.resumeUrl}
         download
-        className="focus-ring group relative block overflow-hidden rounded-[28px] bg-[#121212] px-7 py-14 text-white sm:rounded-[40px] sm:px-14 sm:py-20"
+        className="focus-ring group relative block overflow-hidden bg-[#121212] py-16 text-white sm:py-24"
       >
+        <span className={cn(INNER, 'relative block')}>
         <span
           aria-hidden
           className="absolute inset-0 origin-bottom scale-y-0 bg-accent transition-transform duration-700 group-hover:scale-y-100"
@@ -309,8 +317,8 @@ const TakeIt = () => (
             <Download className="h-8 w-8 sm:h-10 sm:w-10" />
           </span>
         </span>
+        </span>
       </a>
-    </div>
   </section>
 );
 

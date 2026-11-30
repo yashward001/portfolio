@@ -54,7 +54,7 @@ export default function ProjectDetailPage({
       <Link
         href="/projects"
         className={cn(
-          'focus-ring group inline-flex items-center gap-1.5 rounded text-sm text-muted hover:text-fg',
+          'focus-ring glass-chip group inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-fg',
           wideHero && 'lg:ml-[calc(50%_-_min(590px,_50vw_-_40px))]'
         )}
       >
@@ -147,7 +147,7 @@ export default function ProjectDetailPage({
             )}
           </header>
 
-          <div className="card mt-10 grid gap-6 p-6 sm:grid-cols-[1fr_1.2fr]">
+          <div className="mt-10 grid gap-6 border-y border-black/10 py-6 sm:grid-cols-[1fr_1.2fr]">
             <div>
               <p className="text-xs font-medium text-subtle">Impact</p>
               <p className="mt-1.5 text-[15px] font-medium leading-snug">

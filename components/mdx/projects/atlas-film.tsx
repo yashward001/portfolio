@@ -286,7 +286,7 @@ export const AtlasJourney = ({ children }: { children: ReactNode }) => {
         <div className="contents lg:order-2 lg:block">
           <div
             ref={stageRef}
-            className="not-prose sticky top-0 z-20 -mx-4 bg-bg px-4 pb-3 pt-3 sm:-mx-6 sm:px-6 lg:top-[calc(50vh_-_14rem)] lg:mx-0 lg:bg-transparent lg:p-0"
+            className="not-prose sticky top-[76px] z-20 -mx-4 bg-bg px-4 pb-3 pt-3 sm:-mx-6 sm:px-6 lg:top-[calc(50vh_-_14rem)] lg:mx-0 lg:bg-transparent lg:p-0"
           >
             <Stage t={t} w={w} ok={ok} onJump={jump} />
             <div className="pointer-events-none absolute inset-x-0 top-full h-6 bg-gradient-to-b from-bg to-transparent lg:hidden" />
@@ -306,7 +306,7 @@ export const AtlasBeat = ({ scene, children }: { scene: string; children: ReactN
     <section data-beat={i} style={{ minHeight: `${Math.max(55, (c.to - c.from) * 13)}vh` }}>
       <div
         className={cn(
-          'sticky top-[calc(var(--atlas-stage,0px)_+_1.25rem)] pb-10 pt-1 transition-opacity duration-500 lg:top-[26vh] [&_h3]:mt-0 [&_h3]:text-[22px] [&_h3]:leading-snug [&_h3]:tracking-[-0.01em] [&_p]:my-3',
+          'sticky top-[calc(var(--atlas-stage,0px)_+_76px_+_1.25rem)] pb-10 pt-1 transition-opacity duration-500 lg:top-[26vh] [&_h3]:mt-0 [&_h3]:text-[22px] [&_h3]:leading-snug [&_h3]:tracking-[-0.01em] [&_p]:my-3',
           i === active ? 'opacity-100' : 'opacity-25'
         )}
       >

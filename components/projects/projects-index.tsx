@@ -25,6 +25,7 @@ import { createPortal } from 'react-dom';
 
 import { useMotionOk } from '@/components/mdx/kit';
 import { BLEED, EASE, INNER, Rise, useCount } from '@/components/ui/bold';
+import { Glass } from '@/components/ui/glass';
 import { ProjectArt, paletteFor } from '@/components/projects/art';
 import type { Project } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -332,16 +333,13 @@ const StackCard = ({
   const scale = useTransform(progress, [i / n, 1], [1, 1 - (n - 1 - i) * 0.04]);
   const shade = useTransform(progress, [i / n, 1], [0, (n - 1 - i) * 0.09]);
   return (
-    <div
-      className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center"
-      style={{ '--off': `${i * 26}px` } as CSSProperties}
-    >
+    <div className="lg:sticky lg:top-0 lg:h-screen">
       <motion.article
         style={ok ? { scale } : undefined}
-        className="group relative w-full origin-top overflow-hidden rounded-[26px] lg:mt-[var(--off)] lg:h-[min(80vh,680px)] lg:rounded-[36px]"
+        className="group relative h-full w-full origin-top overflow-hidden"
       >
-        <div className="grid h-full grid-cols-1 lg:grid-cols-[1fr_1.12fr]" style={{ background: p.bg, color: p.ink }}>
-          <div className="flex min-w-0 flex-col p-6 sm:p-10 lg:p-12">
+        <div className="mx-auto grid h-full grid-cols-1 lg:grid-cols-[1fr_1.12fr]" style={{ background: p.bg, color: p.ink }}>
+          <div className="flex min-w-0 flex-col px-5 py-10 sm:p-10 lg:px-[max(3rem,calc(50vw-620px))] lg:pb-14 lg:pr-12 lg:pt-28">
             <div className="flex items-center justify-between gap-4 text-[12px] sm:text-[13px]">
               <span className="shrink-0 whitespace-nowrap font-mono opacity-60">
                 {String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
@@ -396,7 +394,7 @@ const StackCard = ({
               </span>
             </div>
           </div>
-          <div className="relative z-10 min-w-0 px-4 pb-5 sm:px-8 sm:pb-8 lg:py-10 lg:pl-0 lg:pr-10">
+          <div className="relative z-10 min-w-0 px-4 pb-8 sm:px-8 sm:pb-10 lg:pb-14 lg:pl-0 lg:pr-[max(3rem,calc(50vw-620px))] lg:pt-28">
             <Preview f={f} ok={ok} />
           </div>
         </div>
@@ -435,11 +433,11 @@ const Showcase = ({ projects }: { projects: Project[] }) => {
             Five builds with their own brand, motion and story. Scroll through them.
           </p>
         </div>
-        <div ref={ref} className="mt-8 space-y-6 lg:mt-0 lg:space-y-0">
-          {items.map(({ f, project }, i) => (
-            <StackCard key={f.slug} f={f} project={project} i={i} n={items.length} progress={scrollYProgress} ok={ok} />
-          ))}
-        </div>
+      </div>
+      <div ref={ref} className="mt-10 sm:mt-14">
+        {items.map(({ f, project }, i) => (
+          <StackCard key={f.slug} f={f} project={project} i={i} n={items.length} progress={scrollYProgress} ok={ok} />
+        ))}
       </div>
     </section>
   );
@@ -477,8 +475,9 @@ const FloatingPreview = ({
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             exit={{ opacity: 0, scale: 0.6, rotate: 6 }}
             transition={ok ? { type: 'spring', stiffness: 320, damping: 26 } : { duration: 0 }}
-            className="relative aspect-[400/260] w-full overflow-hidden rounded-[20px] shadow-[0_40px_80px_-24px_rgba(0,0,0,0.55)]"
           >
+            <Glass tone="light" radius={26} refract={30} sheen={false} className="p-2 shadow-[0_40px_80px_-24px_rgba(0,0,0,0.45)]">
+            <div className="relative aspect-[400/260] w-full overflow-hidden rounded-[18px]">
             <AnimatePresence initial={false}>
               <motion.div
                 key={slug}
@@ -491,6 +490,8 @@ const FloatingPreview = ({
                 <ProjectArt slug={slug} className="h-full w-full" />
               </motion.div>
             </AnimatePresence>
+            </div>
+            </Glass>
           </motion.div>
         )}
       </AnimatePresence>
@@ -556,6 +557,29 @@ const Row = ({
   );
 };
 
+/* One segment of a glass control: the active one carries a lens that slides between segments. */
+const Seg = ({ id, active, onClick, children }: { id: string; active: boolean; onClick: () => void; children: ReactNode }) => (
+  <button
+    type="button"
+    aria-pressed={active}
+    onClick={onClick}
+    className={cn(
+      'focus-ring relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[14px] font-medium transition-colors',
+      active ? 'text-white' : 'text-muted hover:text-fg'
+    )}
+  >
+    {active && (
+      <motion.span
+        layoutId={id}
+        aria-hidden
+        transition={{ type: 'spring', stiffness: 420, damping: 34, mass: 0.7 }}
+        className="absolute inset-0 rounded-full bg-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_12px_-4px_rgba(0,0,0,0.35)]"
+      />
+    )}
+    <span className="relative">{children}</span>
+  </button>
+);
+
 const Archive = ({ projects }: { projects: Project[] }) => {
   const [tag, setTag] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<SortBy>('recent');
@@ -609,12 +633,6 @@ const Archive = ({ projects }: { projects: Project[] }) => {
     );
   }, [projects, tag, sortBy]);
 
-  const pill = (active: boolean) =>
-    cn(
-      'focus-ring whitespace-nowrap rounded-full px-4 py-2 text-[14px] transition',
-      active ? 'bg-fg text-white' : 'bg-card text-muted shadow-chip hover:text-fg'
-    );
-
   return (
     <section className={cn(BLEED, 'mt-28 sm:mt-36')} aria-labelledby="every-project">
       <div className={INNER}>
@@ -630,33 +648,25 @@ const Archive = ({ projects }: { projects: Project[] }) => {
           <p className="pb-2 font-mono text-[13px] text-subtle">({String(visible.length).padStart(2, '0')})</p>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div role="group" aria-label="Filter by topic" className="flex flex-wrap gap-2">
-            <button type="button" aria-pressed={tag === null} onClick={() => setTag(null)} className={pill(tag === null)}>
-              All
-            </button>
-            {tags.map((t) => (
-              <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={pill(tag === t)}>
-                {t}
-              </button>
-            ))}
-          </div>
-          <div role="group" aria-label="Sort" className="flex shrink-0 self-start rounded-full bg-card p-1 shadow-chip">
-            {(['recent', 'impact'] as SortBy[]).map((s) => (
-              <button
-                key={s}
-                type="button"
-                aria-pressed={sortBy === s}
-                onClick={() => setSortBy(s)}
-                className={cn(
-                  'focus-ring rounded-full px-3.5 py-1.5 text-[14px] capitalize transition',
-                  sortBy === s ? 'bg-fg font-medium text-white' : 'text-muted hover:text-fg'
-                )}
-              >
-                {s}
-              </button>
-            ))}
-          </div>
+        <div className="sticky top-[84px] z-30 mt-8 flex items-center gap-2 sm:top-[88px]">
+          <Glass tone="light" refract={28} className="min-w-0 flex-1 p-1">
+            <div role="group" aria-label="Filter by topic" className="no-scrollbar flex gap-0.5 overflow-x-auto">
+              {[null, ...tags].map((t) => (
+                <Seg key={t ?? 'all'} id="tag-lens" active={tag === t} onClick={() => setTag(t)}>
+                  {t ?? 'All'}
+                </Seg>
+              ))}
+            </div>
+          </Glass>
+          <Glass tone="light" refract={20} className="shrink-0 p-1">
+            <div role="group" aria-label="Sort" className="flex gap-0.5">
+              {(['recent', 'impact'] as SortBy[]).map((x) => (
+                <Seg key={x} id="sort-lens" active={sortBy === x} onClick={() => setSortBy(x)}>
+                  <span className="capitalize">{x}</span>
+                </Seg>
+              ))}
+            </div>
+          </Glass>
         </div>
 
         <p className="sr-only" aria-live="polite">

@@ -93,7 +93,7 @@ const VoiceBar = () => {
   return (
     <div
       ref={ref}
-      className="mt-10 flex flex-col gap-4 rounded-[28px] bg-fg p-4 text-white shadow-card sm:flex-row sm:items-center sm:gap-5 sm:p-5"
+      className="mt-10 flex flex-col gap-4 bg-fg p-4 text-white sm:flex-row sm:items-center sm:gap-5 sm:p-5"
     >
       <div className="flex min-w-0 flex-1 items-center gap-4">
         <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent">
@@ -139,7 +139,7 @@ const Stats = () => {
   const seen = useInView(ref, { once: true, amount: 0.5 });
   const { mounted, ok } = useMotionOk();
   return (
-    <dl ref={ref} className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[28px] border border-border bg-border lg:grid-cols-4">
+    <dl ref={ref} className="mt-6 grid grid-cols-2 gap-px overflow-hidden border-y border-border bg-border lg:grid-cols-4">
       {STATS.map((s) => (
         <div key={s.label} className="bg-card p-5 sm:p-6">
           <dt className="sr-only">{s.label}</dt>

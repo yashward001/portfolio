@@ -27,7 +27,8 @@ const SAME_EVENTS = RECORD.frames.map((f, i) => JSON.stringify(f.events) === JSO
 const MATCH = RECORD.hash === REPLAY.hash;
 
 /** 12px gutter each side, full viewport width otherwise. */
-const BLEED = 'relative ml-[calc(50%_-_50vw_+_12px)] w-[calc(100vw_-_24px)]';
+/* Edge to edge, square: brand bands run the full width of the screen. */
+const BLEED = 'relative ml-[calc(50%_-_50vw)] w-screen';
 const INK = 'bg-[#0c0c0d]';
 
 const levelQty = (book: Book | null, px: number) => {
@@ -60,7 +61,7 @@ export const NanoHero = ({ meta, stack, repo }: { meta: string; stack: string[];
   const matched = step >= 2 * N + 2;
 
   return (
-    <header className={cn(BLEED, INK, 'mt-8 overflow-hidden rounded-[32px] text-white')}>
+    <header className={cn(BLEED, INK, 'mt-8 overflow-hidden text-white')}>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_25%_15%,black,transparent_70%)]"
@@ -407,7 +408,7 @@ export const NanoTape = () => {
   // reduced motion: no pinning, no sideways travel, every panel at its finished frame
   if (mounted && !ok) {
     return (
-      <div ref={root} className={cn(BLEED, INK, 'not-prose my-14 rounded-[32px] text-white')}>
+      <div ref={root} className={cn(BLEED, INK, 'not-prose my-14 text-white')}>
         {PANELS.map((pn, i) => (
           <div key={pn.key} className="border-b border-white/10 py-4 last:border-0 lg:px-12">
             <PanelBody pn={pn} i={i} p={1} />
@@ -423,8 +424,8 @@ export const NanoTape = () => {
   const active = Math.round(pos);
 
   return (
-    <div ref={root} className={cn(BLEED, INK, 'not-prose my-14 rounded-[32px] text-white')} style={{ height: `${PN * 95}svh` }}>
-      <div ref={view} className={cn(INK, 'sticky top-0 h-[100svh] overflow-hidden rounded-[32px]')}>
+    <div ref={root} className={cn(BLEED, INK, 'not-prose my-14 text-white')} style={{ height: `${PN * 95}svh` }}>
+      <div ref={view} className={cn(INK, 'sticky top-0 h-[100svh] overflow-hidden')}>
         {/* progress */}
         <div className="absolute inset-x-0 top-0 z-10 flex items-center gap-4 px-5 pt-5 sm:px-10 sm:pt-7">
           <ol className="flex flex-1 gap-1.5 sm:gap-3">

@@ -37,7 +37,8 @@ const DEEP = '#C00047';
 const INK = '#140A0E';
 const GRAD = 'bg-[linear-gradient(120deg,#FF2E63_0%,#C00047_100%)]';
 const GRAD_TEXT = 'bg-[linear-gradient(100deg,#FF2E63_0%,#FF7A3D_55%,#C00047_100%)] bg-clip-text text-transparent';
-const BLEED = 'relative ml-[calc(50%_-_50vw_+_12px)] w-[calc(100vw_-_24px)]';
+/* Edge to edge, square: brand bands run the full width of the screen. */
+const BLEED = 'relative ml-[calc(50%_-_50vw)] w-screen';
 const WIDE = 'lg:ml-[calc(50%_-_min(590px,_50vw_-_40px))] lg:w-[min(1180px,_100vw_-_80px)]';
 
 /** Runs a little sequence each time `play` turns true. Reduced motion: final step. */
@@ -89,7 +90,7 @@ const Status = ({ kind }: { kind: 'built' | 'stubbed' }) => (
 /* ─── hero ──────────────────────────────────────────────────────────── */
 
 export const SlHero = ({ meta, pitch, deck }: { meta: string; pitch?: string; deck?: string }) => (
-  <header className={cn(BLEED, grotesk.className, 'mt-8 overflow-hidden rounded-[36px] bg-[#FFF4EF] text-[#140A0E]')}>
+  <header className={cn(BLEED, grotesk.className, 'mt-8 overflow-hidden bg-[#FFF4EF] text-[#140A0E]')}>
     <Aurora />
     <div className="relative mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-12 px-5 py-10 sm:px-10 sm:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:px-14 lg:py-16">
       <div className="min-w-0">
@@ -1082,7 +1083,7 @@ export const SlRings = () => {
   const { mounted, ok } = useMotionOk();
   const go = mounted && (!ok || seen);
   return (
-    <section ref={ref} className={cn(BLEED, grotesk.className, 'not-prose my-20 overflow-hidden rounded-[36px] bg-[#140A0E] text-white')}>
+    <section ref={ref} className={cn(BLEED, grotesk.className, 'not-prose my-20 overflow-hidden bg-[#140A0E] text-white')}>
       <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-5 py-12 sm:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:px-14 lg:py-16">
         <div className="min-w-0">
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#FF7A9C]">Market</p>
@@ -1183,7 +1184,7 @@ const Count = ({ to, go, decimals = 0 }: { to: number; go: boolean; decimals?: n
 /* ─── team ──────────────────────────────────────────────────────────── */
 
 export const SlTeam = ({ pitch, deck }: { pitch?: string; deck?: string }) => (
-  <section className={cn(BLEED, grotesk.className, 'not-prose relative my-20 overflow-hidden rounded-[36px] text-white', GRAD)}>
+  <section className={cn(BLEED, grotesk.className, 'not-prose relative my-20 overflow-hidden text-white', GRAD)}>
     <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 opacity-20">
       <LogoMark size={420} className="[&_path]:!fill-white [&_path]:!stroke-white" />
     </div>

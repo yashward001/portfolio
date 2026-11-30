@@ -37,14 +37,26 @@
 }
 
 @layer components {
-  /* White rounded card used across the site */
+  /* Panels are flat and square: a hairline frame, no radius, no floating shadow */
   .card {
-    @apply relative overflow-hidden rounded-card border border-black/[0.05] bg-card shadow-card;
+    @apply relative overflow-hidden border border-black/[0.08] bg-card;
   }
 
   /* Small floating label at the top-left of a card ("My Experience") */
   .card-label {
-    @apply inline-flex items-center rounded-full bg-card px-3 py-1.5 text-xs font-medium text-fg shadow-chip;
+    @apply glass-chip inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium text-fg;
+  }
+
+  /* Light liquid glass for small controls that sit on the page */
+  .glass-chip {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.5));
+    -webkit-backdrop-filter: blur(14px) saturate(1.8);
+    backdrop-filter: blur(14px) saturate(1.8);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -1px 0 rgba(0, 0, 0, 0.03),
+      0 0 0 1px rgba(0, 0, 0, 0.05),
+      0 6px 18px -8px rgba(0, 0, 0, 0.14);
   }
 
   /* Tag / tech chip */
@@ -57,7 +69,7 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-[15px] font-medium text-fg shadow-chip transition hover:border-black/20 active:scale-[0.98];
+    @apply glass-chip inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-medium text-fg transition hover:brightness-[1.03] active:scale-[0.98];
   }
 
   .link-underline {
@@ -349,4 +361,21 @@ body {
 }
 .glass[data-tone='light'] > .glass-sheen {
   background: radial-gradient(180px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.55), transparent 70%);
+}
+
+/* A flat grid of panels split by hairlines (used where cards used to float) */
+.hairline-grid > * {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.hairline-grid > * + * {
+  border-top: 1px solid rgba(17, 17, 17, 0.1) !important;
+}
+@media (min-width: 1024px) {
+  .hairline-grid > * + * {
+    border-top: 0 !important;
+    border-left: 1px solid rgba(17, 17, 17, 0.1) !important;
+  }
 }

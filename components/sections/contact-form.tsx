@@ -4,7 +4,7 @@ import { Send } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 
 const fieldClass =
-  'focus-ring w-full rounded-2xl border border-border bg-bg px-4 py-3 text-[15px] text-fg placeholder:text-subtle transition focus:border-fg/30 focus:bg-card';
+  'focus-ring w-full rounded-2xl border-0 bg-white/60 px-4 py-3 text-[15px] text-fg shadow-[inset_0_1px_2px_rgba(0,0,0,0.05),0_0_0_1px_rgba(0,0,0,0.07)] backdrop-blur-xl placeholder:text-subtle transition focus:bg-white';
 
 /**
  * No backend: submitting opens the visitor's email client with the message pre-filled,
@@ -24,7 +24,7 @@ export const ContactForm = ({ email }: { email: string }) => {
   };
 
   return (
-    <form onSubmit={onSubmit} className="card space-y-4 p-6 sm:p-7">
+    <form onSubmit={onSubmit} className="space-y-4 border-t border-black/10 pt-6">
       <h2 className="text-lg font-semibold">Send a message</h2>
 
       <div className="space-y-1.5">
